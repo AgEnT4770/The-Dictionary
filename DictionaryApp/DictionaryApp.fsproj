@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Domain.fs" />
+    <Compile Include="DictionaryOps.fs" />
+    <Compile Include="SearchEngine.fs" />
+    <Compile Include="Storage.fs" />
+    <Compile Include="UiControls.fs" />
+    <Compile Include="UiEvents.fs" />
+    <Compile Include="EntryPoint.fs" />
+  </ItemGroup>
+
+</Project>
