@@ -34,4 +34,14 @@ let buildForm () : Form =
         ui.TxtWord.Clear()
         ui.TxtDef.Clear())
 
+    ui.TxtSearch.TextChanged.Add(fun _ -> refresh ())
+
+    ui.LstWords.SelectedIndexChanged.Add(fun _ ->
+        match ui.LstWords.SelectedItem with
+        | null -> ()
+        | item ->
+            let w = string item
+            ui.TxtWord.Text <- w
+            ui.TxtDef.Text <- state.Value.[w])
+
     ui.Form
