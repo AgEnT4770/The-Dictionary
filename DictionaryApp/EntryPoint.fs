@@ -6,5 +6,6 @@ open UiEvents
 
 [<EntryPoint; STAThread>]
 let main _ =
+    Application.EnableVisualStyles()
     Application.Run(buildForm ())
     0
