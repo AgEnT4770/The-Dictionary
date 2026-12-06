@@ -25,4 +25,13 @@ let buildForm () : Form =
             state.Value <- newDict
             refresh ()
         | Error msg -> MessageBox.Show msg |> ignore
+
+    ui.BtnAdd.Click.Add(fun _ -> state.Value |> addWord ui.TxtWord.Text ui.TxtDef.Text |> apply)
+    ui.BtnUpdate.Click.Add(fun _ -> state.Value |> updateWord ui.TxtWord.Text ui.TxtDef.Text |> apply)
+
+    ui.BtnDelete.Click.Add(fun _ ->
+        state.Value |> deleteWord ui.TxtWord.Text |> apply
+        ui.TxtWord.Clear()
+        ui.TxtDef.Clear())
+
     ui.Form
