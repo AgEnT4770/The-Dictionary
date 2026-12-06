@@ -44,4 +44,20 @@ let buildForm () : Form =
             ui.TxtWord.Text <- w
             ui.TxtDef.Text <- state.Value.[w])
 
+    ui.BtnSave.Click.Add(fun _ ->
+        saveToFile filePath state.Value
+        MessageBox.Show("Saved to: " + filePath) |> ignore)
+
+    ui.BtnLoad.Click.Add(fun _ ->
+        match File.Exists filePath with
+        | true ->
+            state.Value <- loadFromFile filePath
+            refresh ()
+        | false -> MessageBox.Show "No saved file found." |> ignore)
+
+    if File.Exists filePath then
+        state.Value <- loadFromFile filePath
+
+    refresh ()
+
     ui.Form
